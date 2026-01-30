@@ -1,0 +1,65 @@
+<!-- =========================
+     SITE WEB (HTML/CSS/JS)
+     ========================= --><!DOCTYPE html><html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Catalogue des Bois</title>
+  <style>
+    body { font-family: Arial, sans-serif; background:#f5f5f5; margin:0; padding:20px; }
+    h1 { text-align:center; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fill, minmax(230px,1fr)); gap:15px; }
+    .card { background:#fff; border-radius:10px; overflow:hidden; box-shadow:0 2px 6px rgba(0,0,0,0.1); }
+    .card img { width:100%; height:140px; object-fit:cover; }
+    .content { padding:12px; }
+    .price { font-weight:bold; color:#2e7d32; }
+    .ok { color:green; font-weight:bold; }
+    .no { color:red; font-weight:bold; }
+    .admin { margin-top:8px; }
+    input { width:100%; padding:6px; }
+    button { margin-top:6px; padding:6px; width:100%; cursor:pointer; }
+  </style>
+</head>
+<body><h1>Catalogue des Types de Bois</h1>
+<p style="text-align:center;">⚠️ الأسعار قابلة للتعديل من طرفك (وضعية المسؤول)</p><div class="grid" id="bois"></div><script>
+  let data = [
+    {nom:"Chêne", type:"Bois dur", prix:85000, dispo:true, img:"https://images.unsplash.com/photo-1567016526105-22f8c2b3a7b8"},
+    {nom:"Hêtre", type:"Bois dur", prix:78000, dispo:false, img:"https://images.unsplash.com/photo-1604014237800-1c9102c219da"},
+    {nom:"Noyer", type:"Bois dur", prix:120000, dispo:true, img:"https://images.unsplash.com/photo-1616627984397-6e1c5e9c2e2c"},
+    {nom:"Pin", type:"Bois tendre", prix:45000, dispo:true, img:"https://images.unsplash.com/photo-1582582429416-0a4f9f3c31c5"}
+  ];
+
+  const container = document.getElementById('bois');
+
+  function render() {
+    container.innerHTML = '';
+    data.forEach((b, i) => {
+      const div = document.createElement('div');
+      div.className = 'card';
+      div.innerHTML = `
+        <img src="${b.img}" alt="${b.nom}">
+        <div class="content">
+          <h3>${b.nom}</h3>
+          <p>${b.type}</p>
+          <p class="price">${b.prix.toLocaleString()} DZD</p>
+          <p class="${b.dispo ? 'ok':'no'}">${b.dispo ? 'Disponible' : 'Non disponible'}</p>
+          <div class="admin">
+            <input type="number" placeholder="تعديل السعر بالدينار" id="price-${i}" />
+            <button onclick="updatePrice(${i})">تحديث السعر</button>
+          </div>
+        </div>`;
+      container.appendChild(div);
+    });
+  }
+
+  function updatePrice(index) {
+    const input = document.getElementById(`price-${index}`);
+    const newPrice = parseInt(input.value);
+    if (!isNaN(newPrice) && newPrice > 0) {
+      data[index].prix = newPrice;
+      render();
+    }
+  }
+
+  render();
+</script></body>
+</html>
